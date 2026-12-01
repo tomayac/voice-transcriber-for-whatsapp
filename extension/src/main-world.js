@@ -277,13 +277,7 @@
         return { entries };
       }
       case 'getFileHandle': {
-        // `requestFileHandle()` is the older name of the same method.
-        const getFileHandle = cos.getFileHandle ?? cos.requestFileHandle;
-        const handle = await getFileHandle.call(
-          cos,
-          message.hash,
-          message.options,
-        );
+        const handle = await cos.getFileHandle(message.hash, message.options);
         const handleId = nextHandleId++;
         handles.set(handleId, handle);
         return { handleId };

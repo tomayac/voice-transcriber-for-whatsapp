@@ -14,6 +14,6 @@
     "format": "prettier --write extension scripts test README.md"
   },
   "devDependencies": {
-    "@huggingface/transformers": "4.3.1"
+    "@huggingface/transformers": "4.4.0-next.1"
   }
 }

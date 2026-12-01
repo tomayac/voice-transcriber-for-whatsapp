@@ -94,7 +94,7 @@ function pageReply({ id, error, ...data }) {
 // `navigator.crossOriginStorage` in web pages, never in another extension's
 // pages or workers, so this shim forwards each call to the WhatsApp page,
 // where the polyfill (or a native implementation) lives. It covers the subset
-// that Transformers.js uses: `requestFileHandle()`, `getFile()`, and
+// that Transformers.js uses: `getFileHandle()`, `getFile()`, and
 // `createWritable()`.
 
 function installCrossOriginStorageShim() {
@@ -130,7 +130,7 @@ function installCrossOriginStorageShim() {
   };
   Object.defineProperty(navigator, 'crossOriginStorage', {
     configurable: true,
-    value: { getFileHandle, requestFileHandle: getFileHandle },
+    value: { getFileHandle },
   });
 }
 

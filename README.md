@@ -133,7 +133,7 @@ with any other site that uses the same files.
 The [COS extension](https://goo.gle/cos-extension) only defines
 `navigator.crossOriginStorage` in web pages, never in another extension's pages
 or workers. So the worker installs a small shim of the API, and the shim
-forwards each call (`requestFileHandle()`, `getFile()`, and `createWritable()`)
+forwards each call (`getFileHandle()`, `getFile()`, and `createWritable()`)
 through the engine iframe to `main-world.js`, which makes the real call in the
 WhatsApp page. Files travel as `Blob` references, without copies. Without COS,
 Transformers.js uses the Cache API as usual.
